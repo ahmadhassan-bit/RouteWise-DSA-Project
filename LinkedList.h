@@ -3,6 +3,9 @@
 
 // Doubly linked list with head and tail pointers.
 // Used for customers, parcels, delivery history, queue storage and graph adjacency lists.
+//
+// Keeping both ends lets the list add or remove at either side without walking
+// through the nodes. Each node also keeps a link to its previous neighbour.
 
 template <typename T>
 struct ListNode {
@@ -21,12 +24,16 @@ private:
     int count;
 
 public:
+    // An empty list has no end nodes and its size starts at zero.
     LinkedList() : head(nullptr), tail(nullptr), count(0) {}
     ~LinkedList() { clear(); }
 
+    // Nodes are owned by this list, so copying the pointers would cause
+    // two lists to try to delete the same nodes.
     LinkedList(const LinkedList&) = delete;
     LinkedList& operator=(const LinkedList&) = delete;
 
+    // Add after the current tail. The first node becomes both head and tail.
     void pushBack(const T& value) {
         ListNode<T>* node = new ListNode<T>(value);
         if (tail == nullptr) {
@@ -39,6 +46,7 @@ public:
         count++;
     }
 
+    // Add before the current head. The first node again occupies both ends.
     void pushFront(const T& value) {
         ListNode<T>* node = new ListNode<T>(value);
         if (head == nullptr) {
@@ -52,6 +60,7 @@ public:
     }
 
     // popFront and popBack require a non-empty list (check isEmpty() first).
+    // After removing the only node, both end pointers must become null.
     T popFront() {
         ListNode<T>* node = head;
         T value = node->data;
@@ -76,9 +85,12 @@ public:
 
     bool isEmpty() const { return count == 0; }
     int size() const { return count; }
+
+    // Expose the end nodes for the parts of the project that traverse the list.
     ListNode<T>* getHead() const { return head; }
     ListNode<T>* getTail() const { return tail; }
 
+    // Delete every node, then restore the same state as a newly created list.
     void clear() {
         while (head != nullptr) {
             ListNode<T>* next = head->next;
