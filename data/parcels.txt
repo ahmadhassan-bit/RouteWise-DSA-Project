@@ -1,0 +1,13 @@
+# trackingId,customerId,source,destination,weight kg,priority (1-5)
+1001,1,Warehouse,Airport,2.5,3
+1002,2,Warehouse,Hospital,0.8,5
+1003,3,Warehouse,University,1.2,2
+1004,4,Warehouse,Residential Area,4.0,1
+1005,5,Warehouse,Railway Station,3.3,4
+1006,6,Warehouse,Industrial Area,2.0,2
+1007,1,Warehouse,Airport,6.5,5
+1008,2,Warehouse,City Center,0.5,2
+1009,3,Railway Station,Hospital,1.0,3
+1010,4,Warehouse,Hospital,2.2,4
+1011,5,Warehouse,Residential Area,7.1,1
+1012,6,Warehouse,University,1.9,5

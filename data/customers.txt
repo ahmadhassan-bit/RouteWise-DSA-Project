@@ -1,0 +1,7 @@
+# id,name,phone,address
+1,Ali Raza,0300-1234567,Madina Town Faisalabad
+2,Sara Khan,0301-2345678,Peoples Colony Faisalabad
+3,Usman Tariq,0302-3456789,D Ground Faisalabad
+4,Ayesha Malik,0303-4567890,Jinnah Colony Faisalabad
+5,Bilal Ahmed,0304-5678901,Susan Road Faisalabad
+6,Hina Shahid,0305-6789012,Gulberg Faisalabad

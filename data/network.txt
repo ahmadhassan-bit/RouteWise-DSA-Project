@@ -1,0 +1,25 @@
+# Locations (one name per line)
+Warehouse
+City Center
+University
+Hospital
+Airport
+Railway Station
+Industrial Area
+Residential Area
+
+# Roads: location,location,distance in km
+Warehouse,City Center,5
+Warehouse,Industrial Area,4
+Warehouse,Railway Station,7
+City Center,University,6
+City Center,Hospital,4
+City Center,Railway Station,3
+University,Hospital,5
+University,Airport,7
+Hospital,Airport,11
+Hospital,Residential Area,6
+Railway Station,Industrial Area,5
+Railway Station,Residential Area,8
+Industrial Area,Residential Area,9
+Residential Area,Airport,10
