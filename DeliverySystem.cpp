@@ -314,6 +314,7 @@ void DeliverySystem::undoLastOperation() {
         if (parcel->urgent) {
             urgentHeap.push(Request{parcel->trackingId, parcel->priority, parcel->arrivalNo});
         } else {
+            // Restore the parcel to the front because it was removed from the front.
             normalQueue.enqueueFront(parcel->trackingId);
         }
     }
