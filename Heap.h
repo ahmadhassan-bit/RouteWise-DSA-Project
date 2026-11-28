@@ -71,6 +71,7 @@ public:
     // pop requires a non-empty heap (check isEmpty() first).
     T pop() {
         T top = items[0];
+        // Move the last item to the root, then sift it down to restore heap order.
         items[0] = items[--count];
         siftDown(0);
         return top;
