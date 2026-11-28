@@ -7,8 +7,10 @@
 #include <string>
 
 // Small helpers for reading console input and parsing text.
+// Keeping these checks in one place avoids repeating validation in the menus.
 
 inline std::string trim(const std::string& text) {
+    // Remove whitespace from both ends, but leave the text in between unchanged.
     std::size_t start = text.find_first_not_of(" \t\r\n");
     if (start == std::string::npos) return "";
     std::size_t end = text.find_last_not_of(" \t\r\n");
@@ -18,12 +20,14 @@ inline std::string trim(const std::string& text) {
 inline bool parseInt(const std::string& text, int& value) {
     std::istringstream stream(text);
     char extra;
+    // Reject inputs such as "12abc" instead of accepting only the numeric prefix.
     return (stream >> value) && !(stream >> extra);
 }
 
 inline bool parseDouble(const std::string& text, double& value) {
     std::istringstream stream(text);
     char extra;
+    // The same full-input check is used for decimal values.
     return (stream >> value) && !(stream >> extra);
 }
 
@@ -57,6 +61,7 @@ inline std::string readText(const std::string& prompt) {
 inline int readInt(const std::string& prompt, int low, int high) {
     while (true) {
         int value;
+        // Keep asking until the entry is both an integer and within the allowed range.
         if (parseInt(readLine(prompt), value) && value >= low && value <= high) return value;
         std::cout << "Please enter a whole number from " << low << " to " << high << ".\n";
     }
