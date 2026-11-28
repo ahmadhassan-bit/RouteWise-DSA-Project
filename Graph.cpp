@@ -133,6 +133,7 @@ int* Graph::bfs(int start, int& count) const {
         order[count++] = current;
         for (ListNode<Edge>* e = adjList[current]->getHead(); e != nullptr; e = e->next) {
             if (!visited[e->data.to]) {
+                // Mark the neighbor before enqueueing so it cannot be queued twice.
                 visited[e->data.to] = true;
                 queue.enqueue(e->data.to);
             }
