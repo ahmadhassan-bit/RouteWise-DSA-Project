@@ -43,6 +43,7 @@ void HashTable::insert(Parcel* parcel) {
 Parcel* HashTable::search(int trackingId, int& probes) const {
     probes = 0;
     int index = hash(trackingId);
+    // An empty slot ends the search because insertion uses the first free slot.
     while (slots[index] != nullptr) {
         probes++;
         if (slots[index]->trackingId == trackingId) return slots[index];
