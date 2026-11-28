@@ -1,5 +1,6 @@
 #include "AVL.h"
 
+// In both rotations, update the former root first because it becomes a child of the new root.
 TreeNode* AVL::rotateRight(TreeNode* node) {
     TreeNode* newRoot = node->left;
     node->left = newRoot->right;
