@@ -63,6 +63,7 @@ public:
     void displayPending() const;
     void displayRecords() const;
     void manageNetwork();
+    // Run a network traversal from a user-selected starting location.
     void runBfs();
     void runDfs();
     void findShortestRoute();
