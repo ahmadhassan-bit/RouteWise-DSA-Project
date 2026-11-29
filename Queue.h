@@ -15,7 +15,8 @@ private:
     LinkedList<T> list;
 
 public:
-    // New requests join the back, so earlier requests stay ahead in line.
+    // New items join the back. BFS uses this FIFO order to visit locations by level.
+    // For normal deliveries, it also keeps earlier requests ahead in line.
     void enqueue(const T& value) { list.pushBack(value); }
 
     // dequeue requires a non-empty queue (check isEmpty() first).
