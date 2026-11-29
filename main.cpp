@@ -42,6 +42,7 @@ void printMenu() {
               << "18. Exit\n";
 }
 
+// An optional command-line argument can select a data folder; otherwise use "data".
 int main(int argc, char* argv[]) {
     std::string dataDirectory = (argc > 1) ? argv[1] : "data";
 
@@ -54,6 +55,7 @@ int main(int argc, char* argv[]) {
             printMenu();
             choice = readInt("Enter your choice: ", 1, 18);
 
+            // Each menu number calls the matching DeliverySystem operation.
             switch (choice) {
                 case 1:  app.registerCustomer();         break;
                 case 2:  app.registerParcel();           break;
