@@ -2,7 +2,8 @@
 #define STACK_H
 
 // Array-based stack that doubles its capacity when full.
-// Used for the undo feature and for iterative DFS.
+// Its last-in, first-out order lets iterative DFS explore the most recently
+// discovered location first. It is also used for the undo feature.
 
 template <typename T>
 class Stack {
