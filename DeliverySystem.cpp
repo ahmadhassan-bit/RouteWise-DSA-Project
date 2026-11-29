@@ -437,6 +437,8 @@ void DeliverySystem::manageNetwork() {
     } while (choice != 0);
 }
 
+// Shared menu flow for BFS and DFS: read a start point, show the visit order,
+// then use reachability checking to answer the user's second location question.
 void DeliverySystem::traverseNetwork(bool useBfs) {
     cout << "\n--- " << (useBfs ? "BFS" : "DFS") << " Network Traversal ---\n";
     if (network.getLocationCount() == 0) {
@@ -448,6 +450,7 @@ void DeliverySystem::traverseNetwork(bool useBfs) {
     int start = promptLocation("Start location number: ");
 
     int count;
+    // Both graph methods return a dynamic array, so release it after printing.
     int* order = useBfs ? network.bfs(start, count) : network.dfs(start, count);
     cout << "Traversal order:\n  ";
     for (int i = 0; i < count; i++) {
@@ -461,6 +464,7 @@ void DeliverySystem::traverseNetwork(bool useBfs) {
          << network.getName(start) << ".\n";
 }
 
+// The menu wrappers select which traversal the shared function should run.
 void DeliverySystem::runBfs() { traverseNetwork(true); }
 void DeliverySystem::runDfs() { traverseNetwork(false); }
 

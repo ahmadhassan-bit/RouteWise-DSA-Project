@@ -33,6 +33,7 @@ public:
     Graph(const Graph&) = delete;
     Graph& operator=(const Graph&) = delete;
 
+    // Graph methods use zero-based location indexes; the menu displays them starting from 1.
     int addLocation(const std::string& name);       // returns the new index, or -1 if it already exists
     int findLocation(const std::string& name) const; // returns -1 if not found
     bool addRoad(int a, int b, int weight);          // adds the road, or updates its distance
@@ -44,7 +45,8 @@ public:
     void displayLocations() const;   // numbered list, starting at 1
     void display() const;            // adjacency list and adjacency matrix
 
-    // Both traversals return a new[] array of visited locations; the caller must delete[] it.
+    // Traversals start from a zero-based index and set count to the number of reached locations.
+    // Each returns a dynamically allocated visit-order array; the caller must delete[] it.
     int* bfs(int start, int& count) const;
     int* dfs(int start, int& count) const;
     bool isReachable(int source, int destination) const;

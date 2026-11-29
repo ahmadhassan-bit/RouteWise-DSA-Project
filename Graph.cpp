@@ -118,7 +118,8 @@ void Graph::display() const {
     }
 }
 
-// Breadth-first search: visits locations level by level using a queue.
+// Breadth-first search visits nearby locations before moving to the next level.
+// The queue keeps the locations in the order they were discovered.
 int* Graph::bfs(int start, int& count) const {
     int* order = new int[vertexCount];
     bool* visited = new bool[vertexCount]();
@@ -144,8 +145,9 @@ int* Graph::bfs(int start, int& count) const {
     return order;
 }
 
-// Depth-first search: goes as deep as possible first using a stack.
-// Neighbours are pushed from last to first so the first neighbour is explored first.
+// Depth-first search follows one path as far as possible before taking another.
+// Neighbours are pushed in reverse list order so the first listed neighbour is popped first.
+// A location is marked when popped; the check below skips copies already visited.
 int* Graph::dfs(int start, int& count) const {
     int* order = new int[vertexCount];
     bool* visited = new bool[vertexCount]();
